@@ -9,6 +9,7 @@ from sqlmodel import Session
 
 from core.database.postgres import Run, engine
 from modules.ai_team.graph import build_team
+from langfuse.langchain import CallbackHandler
 
 
 _team = None
@@ -77,7 +78,7 @@ def prepare(message, parent_id=None):
 
 
    messages.append(("user", message))
-   config = {"configurable": {"files": files}, "recursion_limit": 60}
+   config = {"configurable": {"files": files}, "recursion_limit": 60, "callback": [CallbackHandler()], "run-name":"ai-development-team-agent"}
    return messages, files, config
 
 
